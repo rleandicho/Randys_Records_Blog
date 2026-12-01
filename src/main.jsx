@@ -5,8 +5,8 @@ import App from './App.jsx';
 import Home from './pages/Home.jsx';
 import RecordPage from './pages/RecordPage.jsx';
 import NotFound from './pages/NotFound.jsx';
-import Contact from './pages/Contact.jsx';
 import Subscribe from './pages/Subscribe.jsx';
+import Contact from './pages/Contact.jsx';
 import { startAnalytics } from './analytics.js';
 import './styles.css';
 import './records.css';
@@ -34,8 +34,8 @@ const router = createBrowserRouter(
         { path: '/', element: <Home /> },
         { path: '/record/:slug', element: <RecordPage /> },
         { path: '/contact', element: <Contact /> },
-        { path: '/subscribe', element: <Subscribe /> },
         { path: '/tape/:slug', element: <RecordPage /> }, // links from the tape version
+        { path: '/subscribe', element: <Subscribe /> },
         { path: '*', element: <NotFound /> },
       ],
     },

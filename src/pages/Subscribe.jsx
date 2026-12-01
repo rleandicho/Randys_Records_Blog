@@ -54,7 +54,7 @@ export default function Subscribe() {
       <header className="listening__bar">
         <Masthead small />
       </header>
-      <Tabs />
+      <Tabs active="subscribe" />
 
       <section className="contact subscribe">
         <span className="mono eyebrow">Bonus track · Take it home</span>
