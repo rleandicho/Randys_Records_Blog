@@ -179,3 +179,19 @@ main .gsc-reply-author-avatar img {
 main .gsc-timeline .gsc-tl-line {
   border-color: #1d1b18;
 }
+
+/* Square, hard-shadowed comment box (overrides giscus' rounded utility classes) */
+main .gsc-comment-box,
+main .gsc-comment-box-tabs,
+main .gsc-comment-box-textarea,
+main .gsc-comment-box-textarea-extras,
+main .gsc-comment > div,
+main .rounded-md {
+  border-radius: 0 !important;
+}
+
+main .gsc-comment-box,
+main .gsc-comment > div:first-child {
+  border: 2px solid #1d1b18 !important;
+  box-shadow: 5px 5px 0 #1d1b18 !important;
+}
