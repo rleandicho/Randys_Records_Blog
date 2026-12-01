@@ -3,6 +3,7 @@ import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
 import Masthead from '../components/Masthead.jsx';
 import Turntable from '../components/Turntable.jsx';
 import Sleeve from '../components/Sleeve.jsx';
+import Guestbook from '../components/Guestbook.jsx';
 import { formatDate, getRecord, records } from '../lib/records.js';
 import NotFound from './NotFound.jsx';
 
@@ -99,6 +100,8 @@ export default function RecordPage() {
         </div>
         <div className="prose" dangerouslySetInnerHTML={{ __html: record.html }} />
       </article>
+
+      <Guestbook key={record.slug} record={record} />
 
       {(newer || older) && (
         <nav className="more-records" aria-label="More records">

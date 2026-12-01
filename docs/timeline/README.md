@@ -11,6 +11,16 @@ How to add an entry:
 
 ---
 
+## 2026-12-01 · Listener notes (comments)
+
+Every record page now ends with a **Listener notes** card, after the liner notes: the three-color stripe, "Listener notes · RR-00X", and "Leave a note in the sleeve". Comments run on giscus and live in the repo's Discussions under the **Comments** category, one discussion per record (keyed by slug, since the hash URLs share one pathname). Visitors sign in with GitHub to comment. Inside the comment box, `public/giscus-theme.css` swaps GitHub's colors for paper, ink and red, with square corners and Space Mono labels.
+
+| Comment box, themed | Phone (frame) |
+| --- | --- |
+| ![Listener notes](2026-12-01-listener-notes/18-listener-notes.jpg) | ![Phone](2026-12-01-listener-notes/18-mobile-frame.png) |
+
+---
+
 ## 2026-11-22 · Going live
 
 First push to `main`. New tagline ("Blog posts about my life in tech, works in progress, and current learnings"), the footer now says "Page contains AI Generated Content", and the LED wash under the shelves is 25% dimmer (`--shelf-light` in `src/records.css`, 1 is full brightness). The live site launches with an empty wall. All the starter posts, including the test pressing and the instruction sheet, moved to `src/posts/private/`, which git ignores: they only show on Randy's computer under `npm run dev`.
