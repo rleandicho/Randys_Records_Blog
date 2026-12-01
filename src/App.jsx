@@ -1,6 +1,11 @@
-import { Outlet, ScrollRestoration } from 'react-router-dom';
+import { useEffect } from 'react';
+import { Outlet, ScrollRestoration, useLocation } from 'react-router-dom';
+import { trackPage } from './analytics.js';
 
 export default function App() {
+  const { pathname } = useLocation();
+  useEffect(() => trackPage(pathname), [pathname]);
+
   return (
     <>
       <Outlet />
@@ -9,7 +14,12 @@ export default function App() {
         <span className="site-footer__stripes" aria-hidden="true">
           <i /> <i /> <i />
         </span>
-        <span>Page contains AI Generated Content</span>
+        <span>
+          Page contains AI Generated Content ·{' '}
+          <a href="https://www.microsoft.com/privacy/privacystatement" target="_blank" rel="noreferrer">
+            Analytics by Microsoft Clarity
+          </a>
+        </span>
       </footer>
       <ScrollRestoration />
     </>
