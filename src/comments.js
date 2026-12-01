@@ -5,5 +5,5 @@ export const comments = {
   repo: 'rleandicho/Randys_Records_Blog',
   repoId: 'R_kgDOV4EGbA',
   category: 'Comments',
-  categoryId: '',
+  categoryId: 'DIC_kwDOV4EGbM4DMWt7',
 };
