@@ -5,7 +5,6 @@ import { parseFrontmatter } from '../src/lib/frontmatter.js';
 
 // Builds rss.xml from the published posts in src/posts/*.md.
 // Private posts (src/posts/private/) and `draft: true` posts are never included.
-export const SITE_URL = 'https://randysrecords.dev';
 const TITLE = "Randy's Records";
 const DESCRIPTION = "A wall of records on the tech projects I'm building.";
 
@@ -16,7 +15,7 @@ const escapeXml = (s) =>
 const cdata = (s) => `<![CDATA[${String(s).replace(/]]>/g, ']]]]><![CDATA[>')}]]>`;
 
 // Feed readers show posts away from the site, so relative image and link paths become full URLs.
-function absolutize(html) {
+function absolutize(html, SITE_URL) {
   return html.replace(/(\s(?:src|href))="(?![a-z][a-z0-9+.-]*:|#|\/\/)([^"]*)"/gi, (_, attr, path) => {
     return `${attr}="${SITE_URL}/${path.replace(/^\.?\//, '')}"`;
   });
@@ -35,9 +34,9 @@ export function readPublishedPosts(dir) {
     .sort((a, b) => new Date(b.data.date ?? 0) - new Date(a.data.date ?? 0));
 }
 
-export function buildFeed(posts) {
+export function buildFeed(posts, SITE_URL = 'https://randysrecords.dev') {
   const items = posts.map(({ slug, data, body }) => {
-    const link = `${SITE_URL}/#/record/${encodeURIComponent(slug)}`;
+    const link = `${SITE_URL}/record/${encodeURIComponent(slug)}`;
     const tags = (Array.isArray(data.tags) ? data.tags : []).map((t) => `      <category>${escapeXml(t)}</category>`);
     return [
       '    <item>',
@@ -47,7 +46,7 @@ export function buildFeed(posts) {
       data.date ? `      <pubDate>${new Date(data.date).toUTCString()}</pubDate>` : null,
       data.description ? `      <description>${escapeXml(data.description)}</description>` : null,
       ...tags,
-      `      <content:encoded>${cdata(absolutize(marked.parse(body, { gfm: true })))}</content:encoded>`,
+      `      <content:encoded>${cdata(absolutize(marked.parse(body, { gfm: true }), SITE_URL))}</content:encoded>`,
       '    </item>',
     ]
       .filter(Boolean)
@@ -69,8 +68,8 @@ ${newest ? `    <lastBuildDate>${new Date(newest.data.date).toUTCString()}</last
 }
 
 /** Vite plugin: writes rss.xml into the build, and serves the same feed at /rss.xml under `npm run dev`. */
-export default function rss({ postsDir }) {
-  const feed = () => buildFeed(readPublishedPosts(postsDir));
+export default function rss({ postsDir, siteUrl }) {
+  const feed = () => buildFeed(readPublishedPosts(postsDir), siteUrl.replace(/\/$/, ''));
   return {
     name: 'randys-records-rss',
     configureServer(server) {

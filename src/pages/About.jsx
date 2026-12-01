@@ -17,6 +17,10 @@ function T({ children }) {
   );
 }
 
+// Photos live in public/ (e.g. 'about/me.jpg'). Pin them to the site root so they
+// load from /about at any base path; full URLs are left alone.
+const photoSrc = (p) => (/^[a-z]+:|^\//i.test(p) ? p : `${import.meta.env.BASE_URL}${p.replace(/^\.\//, '')}`);
+
 export default function About() {
   useEffect(() => {
     document.title = "About · Randy's Records";
@@ -41,7 +45,7 @@ export default function About() {
             <Vinyl className="about__vinyl" />
             <div className="about__photo">
               {about.photo ? (
-                <img src={about.photo} alt={isFill(about.photoAlt) ? '' : about.photoAlt} />
+                <img src={photoSrc(about.photo)} alt={isFill(about.photoAlt) ? '' : about.photoAlt} />
               ) : (
                 <div className="about__photo-empty mono">
                   <span>Your photo here</span>

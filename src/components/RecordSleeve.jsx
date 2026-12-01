@@ -1,3 +1,4 @@
+import { useHref } from 'react-router-dom';
 import Sleeve from './Sleeve.jsx';
 import Vinyl from './Vinyl.jsx';
 import { formatDate } from '../lib/records.js';
@@ -10,6 +11,7 @@ import { formatDate } from '../lib/records.js';
  */
 export default function RecordSleeve({ record, isOpen, lifting, onToggle, onPick }) {
   const l = record.look;
+  const href = useHref(`/record/${record.slug}`);
   const style = { '--sleeve': l.sleeve, '--b1': l.band[0], '--b2': l.band[1], '--b3': l.band[2] };
 
   const play = (e) => {
@@ -27,7 +29,7 @@ export default function RecordSleeve({ record, isOpen, lifting, onToggle, onPick
 
   return (
     <li className={`rec${isOpen ? ' is-open' : ''}${lifting ? ' is-lifting' : ''}`} style={style} data-slug={record.slug}>
-      <a href={`#/record/${record.slug}`} className="rec__stage" onClick={onSleeve} aria-label={`${record.title}. ${record.description}`}>
+      <a href={href} className="rec__stage" onClick={onSleeve} aria-label={`${record.title}. ${record.description}`}>
         <div className="rec__lean">
           <div className="rec__vinyl">
             <Vinyl record={record} />

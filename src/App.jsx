@@ -12,7 +12,7 @@ export default function App() {
       <footer className="site-footer">
         <span className="site-footer__left">
           Randy's Records · Made at home
-          <a className="rss-link" href="rss.xml" title="Subscribe with any RSS reader">
+          <a className="rss-link" href={`${import.meta.env.BASE_URL}rss.xml`} title="Subscribe with any RSS reader">
             <span className="rss-link__disc" aria-hidden="true" />
             RSS feed
           </a>
