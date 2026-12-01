@@ -11,6 +11,16 @@ How to add an entry:
 
 ---
 
+## 2026-12-01 · About the artist
+
+A new **About the artist** tab sits between "All records" and "Contact me" (`#/about`). It's a paper card with the three-color stripe: Randy's photo framed as a record sleeve with the disc peeking out, spec lines under it (Based in, Day job, Spinning since), then "Side A · Liner notes about the artist", the bio, a **Now spinning** tracklist (A1, A2, A3) of current projects, and **In heavy rotation** chips for tools and languages. All the text lives in `src/about.js`. Anything still in `[brackets]` there shows highlighted in yellow with a pencil, so unfilled spots are easy to find; empty fields are hidden.
+
+| Desktop (placeholders) | Phone |
+| --- | --- |
+| ![About](2026-12-01-about/20-about-desktop.png) | ![Phone](2026-12-01-about/20-about-phone.png) |
+
+---
+
 ## 2026-12-01 · Listener notes (comments)
 
 Every record page now ends with a **Listener notes** card, after the liner notes: the three-color stripe, "Listener notes · RR-00X", and "Leave a note in the sleeve". Comments run on giscus and live in the repo's Discussions under the **Comments** category, one discussion per record (keyed by slug, since the hash URLs share one pathname). Visitors sign in with GitHub to comment. Inside the comment box, `public/giscus-theme.css` swaps GitHub's colors for paper, ink and red, with square corners and Space Mono labels.

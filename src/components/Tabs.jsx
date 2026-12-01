@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 
 const TABS = [
   { id: 'records', label: 'All records', to: '/' },
+  { id: 'about', label: 'About the artist', to: '/about' },
   { id: 'contact', label: 'Contact me', to: '/contact' },
 ];
 

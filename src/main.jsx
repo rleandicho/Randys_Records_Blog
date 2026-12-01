@@ -6,6 +6,7 @@ import Home from './pages/Home.jsx';
 import RecordPage from './pages/RecordPage.jsx';
 import NotFound from './pages/NotFound.jsx';
 import Contact from './pages/Contact.jsx';
+import About from './pages/About.jsx';
 import './styles.css';
 import './records.css';
 
@@ -16,6 +17,7 @@ const router = createHashRouter([
     children: [
       { path: '/', element: <Home /> },
       { path: '/record/:slug', element: <RecordPage /> },
+      { path: '/about', element: <About /> },
       { path: '/contact', element: <Contact /> },
       { path: '/tape/:slug', element: <RecordPage /> }, // links from the tape version
       { path: '*', element: <NotFound /> },
