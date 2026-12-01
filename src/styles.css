@@ -820,3 +820,199 @@ button {
 @media (prefers-reduced-motion: reduce) {
   .rss-link__disc { transition: none; }
 }
+
+/* ---------- Subscribe (RSS) ---------- */
+
+.subscribe .lede strong {
+  background: linear-gradient(transparent 60%, var(--yellow) 60%);
+}
+
+.subscribe__feed {
+  margin: 1.8rem 0 0;
+  padding: 1rem;
+  background: var(--ink);
+  color: var(--paper);
+  box-shadow: 6px 6px 0 var(--orange);
+}
+
+.subscribe__label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--yellow);
+}
+
+.subscribe__copy {
+  display: flex;
+  gap: 0.6rem;
+}
+
+.subscribe__copy input {
+  flex: 1;
+  min-width: 0;
+  padding: 0.6rem 0.7rem;
+  border: 2px solid var(--paper);
+  background: transparent;
+  color: var(--paper);
+  font-family: var(--font-mono);
+  font-size: 1rem;
+}
+
+.subscribe__copy input:focus {
+  outline: 3px solid var(--yellow);
+  outline-offset: 2px;
+}
+
+.subscribe__button {
+  padding: 0.6rem 1.1rem;
+  border: 2px solid var(--orange);
+  background: var(--orange);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+}
+
+.subscribe__button:hover,
+.subscribe__button:focus-visible {
+  background: var(--yellow);
+  border-color: var(--yellow);
+}
+
+.subscribe__heading {
+  margin: 2.4rem 0 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(1.3rem, 3.5vw, 1.7rem);
+}
+
+.subscribe__heading::before {
+  content: '■ ';
+  color: var(--red);
+}
+
+.contact__list.subscribe__steps,
+.subscribe .contact__list {
+  margin-top: 1rem;
+}
+
+.subscribe__step {
+  grid-template-columns: 2.4rem 1fr;
+  line-height: 1.5;
+}
+
+.subscribe__post {
+  grid-template-columns: 4.6rem 1fr auto;
+}
+
+.subscribe__readers {
+  list-style: none;
+  margin: 1rem 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem;
+}
+
+.subscribe__reader {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 0.4rem 0.8rem;
+  padding: 0.9rem;
+  border: 3px solid var(--ink);
+  background: var(--paper);
+}
+
+/* a little record for each reader */
+.subscribe__disc {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--ink) 0 2px, var(--orange) 3px 8px, #111 9px 10px, #333 11px 12px, #111 13px 14px, #2a2a2a 15px 16px, #111 17px);
+  transition: transform 0.8s ease;
+}
+
+.subscribe__reader:hover .subscribe__disc {
+  transform: rotate(360deg);
+}
+
+.subscribe__reader-text {
+  display: grid;
+}
+
+.subscribe__reader-text a {
+  color: var(--ink);
+  font-weight: 700;
+  font-size: 1.1rem;
+  text-decoration-color: var(--red);
+  text-decoration-thickness: 3px;
+  text-underline-offset: 4px;
+}
+
+.subscribe__where {
+  font-size: 0.75rem;
+  color: var(--ink-soft);
+}
+
+.subscribe__add {
+  grid-column: 1 / -1;
+  justify-self: start;
+  padding: 0.3rem 0.7rem;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  color: var(--ink);
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-decoration: none;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.subscribe__add:hover,
+.subscribe__add:focus-visible {
+  background: var(--orange);
+}
+
+.subscribe__empty {
+  margin: 1rem 0 0;
+  padding: 1rem;
+  border: 2px dashed var(--ink);
+  line-height: 1.6;
+}
+
+.subscribe__raw {
+  margin: 2rem 0 0;
+  font-size: 0.8rem;
+  color: var(--ink-soft);
+}
+
+.subscribe__raw a {
+  color: inherit;
+}
+
+@media (max-width: 560px) {
+  .subscribe__readers {
+    grid-template-columns: 1fr;
+  }
+
+  .subscribe__copy {
+    flex-direction: column;
+  }
+
+  .subscribe__post {
+    grid-template-columns: 4.6rem 1fr;
+  }
+
+  .subscribe__post .contact__label {
+    grid-column: 2;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .subscribe__disc { transition: none; }
+}

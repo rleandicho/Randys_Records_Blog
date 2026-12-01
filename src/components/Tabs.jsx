@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 const TABS = [
   { id: 'records', label: 'All records', to: '/' },
   { id: 'contact', label: 'Contact me', to: '/contact' },
+  { id: 'subscribe', label: 'Subscribe', to: '/subscribe' },
 ];
 
 /** The chunky tab row under the masthead. */
