@@ -5,7 +5,7 @@ import { comments } from '../comments.js';
 // origin, so it needs a public https URL; local dev falls back to plain light.
 function themeUrl() {
   if (window.location.protocol !== 'https:') return 'light';
-  return new URL('giscus-theme.css', document.baseURI).href;
+  return new URL(`${import.meta.env.BASE_URL}giscus-theme.css`, window.location.origin).href;
 }
 
 export default function Guestbook({ record }) {

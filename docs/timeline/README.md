@@ -11,6 +11,14 @@ How to add an entry:
 
 ---
 
+## 2026-12-01 · Clean URLs
+
+Links are now real addresses: `randysrecords.dev/record/<slug>` instead of `…/#/record/<slug>`. Nothing on the page changes. Every record is built into its own HTML file with its own title, description and link preview tags, so search engines and chat apps see the post. Old `#/` links still work: they swap themselves for the clean address on arrival. Comments stay put, because each record's discussion is keyed by its slug, not its URL. (The address bars in the picture are drawn on; the URLs are the ones the build actually serves.)
+
+![Clean URL](2026-12-01-clean-urls/21-clean-url.png)
+
+---
+
 ## 2026-12-01 · Listener notes (comments)
 
 Every record page now ends with a **Listener notes** card, after the liner notes: the three-color stripe, "Listener notes · RR-00X", and "Leave a note in the sleeve". Comments run on giscus and live in the repo's Discussions under the **Comments** category, one discussion per record (keyed by slug, since the hash URLs share one pathname). Visitors sign in with GitHub to comment. Inside the comment box, `public/giscus-theme.css` swaps GitHub's colors for paper, ink and red, with square corners and Space Mono labels.

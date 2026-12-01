@@ -16,8 +16,8 @@ export function startAnalytics() {
   })(window, document, 'clarity', 'script', CLARITY_ID);
 }
 
-// The site uses hash routes (#/record/slug), so tag each session with the page
-// the visitor is on. In Clarity, filter by the custom tag "page" to see one record.
+// Clarity sees the real URL (randysrecords.dev/record/slug). The "page" tag adds the
+// route path too, so in Clarity you can filter by the custom tag "page" to see one record.
 export function trackPage(path) {
   if (!enabled || !window.clarity) return;
   window.clarity('set', 'page', path);
