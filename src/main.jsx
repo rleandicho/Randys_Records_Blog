@@ -7,8 +7,11 @@ import RecordPage from './pages/RecordPage.jsx';
 import NotFound from './pages/NotFound.jsx';
 import Contact from './pages/Contact.jsx';
 import About from './pages/About.jsx';
+import { startAnalytics } from './analytics.js';
 import './styles.css';
 import './records.css';
+
+startAnalytics();
 
 // Hash routing keeps every URL working on GitHub Pages with no server config.
 const router = createHashRouter([
