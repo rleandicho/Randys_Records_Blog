@@ -5,7 +5,13 @@ export default function App() {
     <>
       <Outlet />
       <footer className="site-footer">
-        <span>Randy's Records · Made at home</span>
+        <span className="site-footer__left">
+          Randy's Records · Made at home
+          <a className="rss-link" href="rss.xml" title="Subscribe with any RSS reader">
+            <span className="rss-link__disc" aria-hidden="true" />
+            RSS feed
+          </a>
+        </span>
         <span className="site-footer__stripes" aria-hidden="true">
           <i /> <i /> <i />
         </span>
