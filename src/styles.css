@@ -702,6 +702,11 @@ button {
   display: flex;
 }
 
+.site-footer a {
+  color: inherit;
+  text-underline-offset: 3px;
+}
+
 .site-footer__stripes i {
   width: 28px;
   height: 12px;
