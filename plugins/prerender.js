@@ -9,6 +9,7 @@ import { buildRecords } from '../src/lib/catalog.js';
 //   dist/index.html              → /
 //   dist/record/<slug>.html      → /record/<slug>   (Pages serves it without the .html)
 //   dist/contact.html            → /contact
+//   dist/subscribe.html          → /subscribe
 //   dist/404.html                → anything else (boots the app, which shows "Out of stock"
 //                                  or the right page for routes added later)
 //   dist/sitemap.xml, robots.txt
@@ -25,6 +26,7 @@ const SITE_DESCRIPTION = "Randy's Records — a wall of records on the tech proj
 const PAGES = [
   { path: 'about', title: `About · ${SITE_NAME}`, description: 'About Randy, the person behind the records.' },
   { path: 'contact', title: `Contact · ${SITE_NAME}`, description: 'Get in touch with Randy.' },
+  { path: 'subscribe', title: `Subscribe · ${SITE_NAME}`, description: "Follow Randy's Records in any RSS feed reader." },
 ];
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
