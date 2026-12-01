@@ -6,8 +6,11 @@ import Home from './pages/Home.jsx';
 import RecordPage from './pages/RecordPage.jsx';
 import NotFound from './pages/NotFound.jsx';
 import Contact from './pages/Contact.jsx';
+import { startAnalytics } from './analytics.js';
 import './styles.css';
 import './records.css';
+
+startAnalytics();
 
 // The site's base path: '/' on randysrecords.dev, '/Randys_Records_Blog/' on the
 // plain github.io address. Set at build time (see vite.config.js).
