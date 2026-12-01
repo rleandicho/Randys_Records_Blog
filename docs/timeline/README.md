@@ -11,6 +11,16 @@ How to add an entry:
 
 ---
 
+## 2026-12-01 · About the artist
+
+A new **About the artist** tab sits between "All records" and "Contact me" (`/about`). It's a paper card with the three-color stripe: Randy's photo framed as a record sleeve with the disc peeking out, spec lines under it (Based in, Day job, Spinning since), then "Side A · Liner notes about the artist", the bio, a **Now spinning** tracklist (A1, A2, A3) of current projects, and **In heavy rotation** chips for tools and languages. All the text lives in `src/about.js`. Anything still in `[brackets]` there shows highlighted in yellow with a pencil, so unfilled spots are easy to find; empty fields are hidden.
+
+| Desktop (placeholders) | Phone |
+| --- | --- |
+| ![About](2026-12-01-about/20-about-desktop.png) | ![Phone](2026-12-01-about/20-about-phone.png) |
+
+---
+
 ## 2026-12-01 · Clean URLs
 
 Links are now real addresses: `randysrecords.dev/record/<slug>` instead of `…/#/record/<slug>`. Nothing on the page changes. Every record is built into its own HTML file with its own title, description and link preview tags, so search engines and chat apps see the post. Old `#/` links still work: they swap themselves for the clean address on arrival. Comments stay put, because each record's discussion is keyed by its slug, not its URL. (The address bars in the picture are drawn on; the URLs are the ones the build actually serves.)

@@ -24,6 +24,7 @@ const SITE_DESCRIPTION = "Randy's Records — a wall of records on the tech proj
 
 // Pages that aren't records. Add one here when a new tab gets its own route.
 const PAGES = [
+  { path: 'about', title: `About · ${SITE_NAME}`, description: 'About Randy, the person behind the records.' },
   { path: 'contact', title: `Contact · ${SITE_NAME}`, description: 'Get in touch with Randy.' },
   { path: 'subscribe', title: `Subscribe · ${SITE_NAME}`, description: "Follow Randy's Records in any RSS feed reader." },
 ];
