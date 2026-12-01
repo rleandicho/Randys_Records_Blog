@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { Outlet, ScrollRestoration, useLocation } from 'react-router-dom';
+import { Link, Outlet, ScrollRestoration, useLocation } from 'react-router-dom';
 import { trackPage } from './analytics.js';
 
 export default function App() {
@@ -12,10 +12,10 @@ export default function App() {
       <footer className="site-footer">
         <span className="site-footer__left">
           Randy's Records · Made at home
-          <a className="rss-link" href={`${import.meta.env.BASE_URL}rss.xml`} title="Subscribe with any RSS reader">
+          <Link className="rss-link" to="/subscribe" viewTransition title="Subscribe with any RSS reader">
             <span className="rss-link__disc" aria-hidden="true" />
             RSS feed
-          </a>
+          </Link>
         </span>
         <span className="site-footer__stripes" aria-hidden="true">
           <i /> <i /> <i />

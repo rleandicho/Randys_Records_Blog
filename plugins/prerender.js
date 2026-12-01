@@ -9,6 +9,7 @@ import { buildRecords } from '../src/lib/catalog.js';
 //   dist/index.html              → /
 //   dist/record/<slug>.html      → /record/<slug>   (Pages serves it without the .html)
 //   dist/contact.html            → /contact
+//   dist/subscribe.html          → /subscribe
 //   dist/404.html                → anything else (boots the app, which shows "Out of stock"
 //                                  or the right page for routes added later)
 //   dist/sitemap.xml, robots.txt
@@ -22,7 +23,10 @@ const SITE_NAME = "Randy's Records";
 const SITE_DESCRIPTION = "Randy's Records — a wall of records on the tech projects I'm building.";
 
 // Pages that aren't records. Add one here when a new tab gets its own route.
-const PAGES = [{ path: 'contact', title: `Contact · ${SITE_NAME}`, description: 'Get in touch with Randy.' }];
+const PAGES = [
+  { path: 'contact', title: `Contact · ${SITE_NAME}`, description: 'Get in touch with Randy.' },
+  { path: 'subscribe', title: `Subscribe · ${SITE_NAME}`, description: "Follow Randy's Records in any RSS feed reader." },
+];
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
